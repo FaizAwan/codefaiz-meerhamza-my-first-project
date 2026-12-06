@@ -1,4 +1,4 @@
-# sms
+# fitness
 
 Built by **meer** with CodeFaiz Studio.
 

@@ -1,96 +1,65 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ExamPro - Next-Gen Online Examination Platform</title>
-    <!-- Preconnect to used origins for faster font/network loading -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
-    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-    <!-- Google Fonts loaded with display=swap so the hero paints immediately -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
-    <script type="importmap" crossorigin>
-    {
-        "imports": {
-            "three": "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.module.min.js",
-            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.128.0/examples/jsm/"
-        }
-    }
-    </script>
-    <script type="module" src="script.js" crossorigin></script>
-</head>
-<body>
-    <canvas id="background-canvas" aria-hidden="true"></canvas>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="FitSphere — a modern fitness &amp; analytics platform (project setup)." />
+    <title>FitSphere &middot; Setup</title>
 
-    <!-- ===== LANDING PAGE (default view) ===== -->
-    <div class="landing-view active" id="landing-view">
-        <header class="landing-nav">
-            <a class="brand" href="#" aria-label="ExamPro home">
-                <span class="brand-mark" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>
-                </span>
-                <span class="brand-name">Exam<span class="brand-accent">Pro</span></span>
-            </a>
-            <nav class="landing-nav-links" aria-label="Primary">
-                <a href="#exams-section">Exams</a>
-                <a href="dashboard.html">Dashboard</a>
-                <a class="nav-cta" href="dashboard.html">Sign in</a>
-            </nav>
-        </header>
+    <!-- Project stylesheet -->
+    <link rel="stylesheet" href="style.css" />
 
-        <main class="hero">
-            <span class="eyebrow">AI Powered &middot; Adaptive Testing</span>
-            <h1 class="hero-title">The Latest in <span class="grad-text">Online Examination</span></h1>
-            <p class="hero-text">Design, deliver and analyze impactful assessments in minutes. ExamPro gives educators a premium, mobile-first platform to create intelligent, fair, and distraction-free tests for any size audience.</p>
-            <div class="hero-actions">
-                <a class="btn btn-primary" href="#exams-section">Start Exam &rarr;</a>
-                <a class="btn btn-ghost" href="dashboard.html">Explore Platform</a>
-            </div>
+    <!--
+      Libraries are loaded DEFERred and AFTER local assets so that:
+      - index.html, style.css and script.js all load in order.
+      - by the time any code runs, `three` (global THREE) and
+        `Charts` (global Chart) are guaranteed to be available.
+    -->
+    <script
+      src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"
+      defer
+    ></script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"
+      defer
+    ></script>
+    <script src="script.js" defer></script>
+  </head>
 
-            <!-- ===== AVAILABLE EXAMS: search + filters ===== -->
-            <section id="exams-section" class="exams" aria-labelledby="exams-heading">
-                <div class="exams__head">
-                    <div>
-                        <h2 class="exams__title" id="exams-heading">Available Exams</h2>
-                        <p class="exams__sub">Pick a subject across <span class="exams__count" id="exams-total">4</span> subjects &middot; <span id="exams-shown">12</span> available</p>
-                    </div>
-                    <div class="exams__controls">
-                        <div class="search-box">
-                            <span class="search-box__icon" aria-hidden="true">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
-                            </span>
-                            <input id="exam-search" class="search-box__input" type="search" placeholder="Search exams&hellip;" aria-label="Search exams by name" autocomplete="off">
-                        </div>
-                        <select id="exam-difficulty" class="filter-select" aria-label="Filter by difficulty">
-                            <option value="all">All Levels</option>
-                            <option value="Easy">Easy</option>
-                            <option value="Medium">Medium</option>
-                            <option value="Hard">Hard</option>
-                        </select>
-                    </div>
-                </div>
+  <body>
+    <!-- Minimal placeholder UI: only to confirm CSS & JS are connected. -->
+    <header class="site-header">
+      <div class="container">
+        <a class="brand" href="index.html" aria-label="FitSphere home">
+          <span class="brand__mark" aria-hidden="true">&#9678;</span>
+          <span class="brand__name">FitSphere</span>
+        </a>
+        <span class="status" id="status" role="status" aria-live="polite">
+          Booting&hellip;
+        </span>
+      </div>
+    </header>
 
-                <div class="exams__chips" id="exam-chips" role="group" aria-label="Filter by category"></div>
+    <main class="container">
+      <section class="hero">
+        <h1>Project setup ready.</h1>
+        <p>
+          HTML5, CSS3 and vanilla JavaScript are connected. Three.js and
+          Chart.js are loaded via CDN and verified. No feature code yet &mdash;
+          this is the clean base for the FitSphere application.
+        </p>
+        <ul class="checks" id="checks">
+          <li data-check="css">stylesheet</li>
+          <li data-check="three">Three.js</li>
+          <li data-check="chart">Chart.js</li>
+        </ul>
+      </section>
+    </main>
 
-                <div class="exams__grid" id="exams-grid" aria-live="polite"></div>
-            </section>
-        </main>
-    </div>
-
-    <!-- ===== DASHBOARD VIEW (rendered by script.js when URL = dashboard.html) ===== -->
-    <div class="dashboard-view" id="dashboard-view" hidden></div>
-
-    <footer class="landing-footer">
-        <div class="landing-footer__brand">
-            <span class="brand-mark" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>
-            </span>
-            <span>ExamPro</span>
-        </div>
-        <p class="landing-footer__meta">Premium Online Examination Platform &middot; &copy; 2025 ExamPro. All rights reserved.</p>
+    <footer class="site-footer">
+      <div class="container">
+        <small>FitSphere &middot; base project structure</small>
+      </div>
     </footer>
-</body>
+  </body>
 </html>
