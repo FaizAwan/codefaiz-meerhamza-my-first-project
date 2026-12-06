@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="FitSphere — a modern fitness &amp; analytics platform (project setup)." />
-    <title>FitSphere &middot; Setup</title>
+    <title>FitSphere &middot; Workout Center</title>
 
     <!-- Project stylesheet -->
     <link rel="stylesheet" href="style.css" />
@@ -13,7 +13,7 @@
       Libraries are loaded DEFERred and AFTER local assets so that:
       - index.html, style.css and script.js all load in order.
       - by the time any code runs, `three` (global THREE) and
-        `Charts` (global Chart) are guaranteed to be available.
+        `Chart` (global Chart) are guaranteed to be available.
     -->
     <script
       src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"
@@ -27,7 +27,7 @@
   </head>
 
   <body>
-    <!-- Minimal placeholder UI: only to confirm CSS & JS are connected. -->
+    <!-- Setup status header (kept from base project — all features preserved) -->
     <header class="site-header">
       <div class="container">
         <a class="brand" href="index.html" aria-label="FitSphere home">
@@ -40,13 +40,16 @@
       </div>
     </header>
 
+    <!-- ============== WORKOUT CENTER ============== -->
     <main class="container">
+      <!-- Intro / setup verification (base feature, preserved) -->
       <section class="hero">
-        <h1>Project setup ready.</h1>
+        <span class="hero__eyebrow">&#9878; Workout Center</span>
+        <h1>Train. Track. Transform.</h1>
         <p>
-          HTML5, CSS3 and vanilla JavaScript are connected. Three.js and
-          Chart.js are loaded via CDN and verified. No feature code yet &mdash;
-          this is the clean base for the FitSphere application.
+          Pick a workout, follow the timer, and tick each exercise as you go.
+          Assets wired up &mdash; Three.js &amp; Chart.js ready for coaching analytics later.
+          No setup step needed &mdash; pick a routine below and start.
         </p>
         <ul class="checks" id="checks">
           <li data-check="css">stylesheet</li>
@@ -54,11 +57,92 @@
           <li data-check="chart">Chart.js</li>
         </ul>
       </section>
+
+      <!-- Browsable workout center -->
+      <section class="workout-center" aria-label="Workout center">
+        <div class="filters" id="filters" role="tablist"></div>
+
+        <div class="card-grid" id="workout-grid"></div>
+      </section>
+
+      <!-- Active workout session (hidden until Start is pressed) -->
+      <section class="session" id="session" hidden aria-label="Active workout">
+        <div class="session__card glass">
+          <div class="session__head">
+            <button
+              type="button"
+              class="btn btn--ghost session__back"
+              data-action="end"
+            >
+              &#8592; All workouts
+            </button>
+            <div class="session__title-wrap">
+              <span class="chip" id="session-cat"></span>
+              <h2 id="session-title">Workout</h2>
+              <span class="session__meta" id="session-meta"></span>
+            </div>
+          </div>
+
+          <div class="session__body">
+            <div class="session__cols">
+              <div class="session__list" id="session-list" aria-label="Exercise list"></div>
+              <aside class="session__aside" aria-label="Workout progress">
+                <div class="stat">
+                  <span class="stat__val" id="session-done">0</span>
+                  <span class="stat__unit">/ <span id="session-total">0</span> done</span>
+                  <span class="stat__label">Exercises completed</span>
+                  <div class="progress">
+                    <div class="progress__bar" id="session-bar"></div>
+                  </div>
+                </div>
+              </aside>
+            </div>
+          </div>
+        </div>
+      </section>
     </main>
+
+    <!-- Floating live timer dock (fixed; appears while a workout is active) -->
+    <div class="timer" id="timer" hidden>
+      <div class="timer__top">
+        <div class="timer__label">
+          <span class="timer__label-text">NOW TRAINING</span>
+          <span class="timer__name" id="timer-workout">Workout</span>
+        </div>
+        <button
+          type="button"
+          class="timer__end"
+          data-action="end"
+          aria-label="End workout"
+        >
+          End
+        </button>
+      </div>
+      <div class="timer__center">
+        <div class="timer__time" id="timer-time">00:00</div>
+        <div class="timer__sub" id="timer-sub">&mdash; next exercise</div>
+      </div>
+      <div class="timer__bar">
+        <div class="timer__bar-fill" id="timer-bar"></div>
+      </div>
+      <div class="timer__stats">
+        <span id="timer-done">0<span class="timer__doing">/0 complete</span></span>
+        <button
+          type="button"
+          class="timer__reset"
+          data-action="reset"
+          aria-label="Reset workout timer"
+        >
+          &#8635; Reset
+        </button>
+      </div>
+    </div>
+    <!-- ============== /WORKOUT CENTER ============== -->
 
     <footer class="site-footer">
       <div class="container">
-        <small>FitSphere &middot; base project structure</small>
+        <small>FitSphere &middot; workout center</small>
+        <small>Sample data &middot; built with vanilla JS</small>
       </div>
     </footer>
   </body>
