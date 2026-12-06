@@ -3,245 +3,94 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ExamPro | Intelligent Examinations Platform</title>
+    <title>ExamPro - Next-Gen Online Examination Platform</title>
+    <!-- Preconnect to used origins for faster font/network loading -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <!-- Google Fonts loaded with display=swap so the hero paints immediately -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+    <script type="importmap" crossorigin>
+    {
+        "imports": {
+            "three": "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.module.min.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.128.0/examples/jsm/"
+        }
+    }
+    </script>
+    <script type="module" src="script.js" crossorigin></script>
 </head>
 <body>
+    <canvas id="background-canvas" aria-hidden="true"></canvas>
 
-<!-- ============================================== -->
-<!-- 3D BACKGROUND                                 -->
-<!-- ============================================== -->
-<canvas id="background-canvas" aria-hidden="true"></canvas>
+    <!-- ===== LANDING PAGE (default view) ===== -->
+    <div class="landing-view active" id="landing-view">
+        <header class="landing-nav">
+            <a class="brand" href="#" aria-label="ExamPro home">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>
+                </span>
+                <span class="brand-name">Exam<span class="brand-accent">Pro</span></span>
+            </a>
+            <nav class="landing-nav-links" aria-label="Primary">
+                <a href="#exams-section">Exams</a>
+                <a href="dashboard.html">Dashboard</a>
+                <a class="nav-cta" href="dashboard.html">Sign in</a>
+            </nav>
+        </header>
 
-<!-- ============================================== -->
-<!-- 1. NAVBAR (Landing Page)                       -->
-<!-- ============================================== -->
-<header class="navbar" id="landingNavbar">
-    <div class="container nav-inner">
-        <a href="#" class="logo">
-            <span class="logo-mark">E</span>
-            <span class="logo-text">Exam<span>Pro</span></span>
-        </a>
+        <main class="hero">
+            <span class="eyebrow">AI Powered &middot; Adaptive Testing</span>
+            <h1 class="hero-title">The Latest in <span class="grad-text">Online Examination</span></h1>
+            <p class="hero-text">Design, deliver and analyze impactful assessments in minutes. ExamPro gives educators a premium, mobile-first platform to create intelligent, fair, and distraction-free tests for any size audience.</p>
+            <div class="hero-actions">
+                <a class="btn btn-primary" href="#exams-section">Start Exam &rarr;</a>
+                <a class="btn btn-ghost" href="dashboard.html">Explore Platform</a>
+            </div>
 
-        <nav class="nav-links glass-panel" id="navLinks" aria-label="Primary navigation">
-            <a href="#landing" class="nav-link">Home</a>
-            <a href="#features" class="nav-link">Features</a>
-            <a href="#how" class="nav-link">How it works</a>
-            <a href="#pricing" class="nav-link">Pricing</a>
-            <a href="#stats" class="nav-link">Stats</a>
-        </nav>
+            <!-- ===== AVAILABLE EXAMS: search + filters ===== -->
+            <section id="exams-section" class="exams" aria-labelledby="exams-heading">
+                <div class="exams__head">
+                    <div>
+                        <h2 class="exams__title" id="exams-heading">Available Exams</h2>
+                        <p class="exams__sub">Pick a subject across <span class="exams__count" id="exams-total">4</span> subjects &middot; <span id="exams-shown">12</span> available</p>
+                    </div>
+                    <div class="exams__controls">
+                        <div class="search-box">
+                            <span class="search-box__icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+                            </span>
+                            <input id="exam-search" class="search-box__input" type="search" placeholder="Search exams&hellip;" aria-label="Search exams by name" autocomplete="off">
+                        </div>
+                        <select id="exam-difficulty" class="filter-select" aria-label="Filter by difficulty">
+                            <option value="all">All Levels</option>
+                            <option value="Easy">Easy</option>
+                            <option value="Medium">Medium</option>
+                            <option value="Hard">Hard</option>
+                        </select>
+                    </div>
+                </div>
 
-        <div class="nav-actions">
-            <a href="dashboard.html" class="btn btn-ghost btn-sm">Sign In</a>
-            <button class="btn btn-primary btn-sm" type="button" data-action="start-exam">Start Exam</button>
-            <button class="hamburger" id="hamburgerNav" type="button" aria-label="Toggle menu" aria-expanded="false">
-                <span></span><span></span><span></span>
-            </button>
-        </div>
+                <div class="exams__chips" id="exam-chips" role="group" aria-label="Filter by category"></div>
+
+                <div class="exams__grid" id="exams-grid" aria-live="polite"></div>
+            </section>
+        </main>
     </div>
-</header>
 
-<!-- ============================================== -->
-<!-- 2. HERO (Landing Page)                         -->
-<!-- ============================================== -->
-<main>
-<section id="landing" class="hero glass-panel-xl reveal">
-    <div class="container hero-inner">
-        <span class="badge glass-pill">
-            <span class="dot"></span>
-            Next-gen testing engine — built for 2025
-        </span>
+    <!-- ===== DASHBOARD VIEW (rendered by script.js when URL = dashboard.html) ===== -->
+    <div class="dashboard-view" id="dashboard-view" hidden></div>
 
-        <h1 class="hero-title">
-            Examinations,<br>
-            <span class="gradient-text">reimagined.</span>
-        </h1>
-
-        <p class="hero-subtitle">
-            ExamPro helps schools, universities and enterprises design, run and
-            analyse assessments that feel calm for the candidate — and effortless
-            for the admin. Adaptive timing, proctoring, instant reports.
-        </p>
-
-        <div class="hero-actions">
-            <button class="btn btn-primary btn-lg" type="button" data-action="start-exam">
-                Start a Booked Exam &nbsp;→
-            </button>
-            <button class="btn btn-ghost btn-lg" type="button" data-action="explore">
-                Explore the Platform
-            </button>
+    <footer class="landing-footer">
+        <div class="landing-footer__brand">
+            <span class="brand-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>
+            </span>
+            <span>ExamPro</span>
         </div>
-
-        <div class="hero-stats reveal">
-            <div class="hero-stat glass-card">
-                <span class="hero-stat-num" data-count="4200">0</span>
-                <span class="hero-stat-label">Intstitutions live</span>
-            </div>
-            <div class="hero-stat glass-card">
-                <span class="hero-stat-num" data-count="1.8" data-suffix="M">0</span>
-                <span class="hero-stat-label">Exams run</span>
-            </div>
-            <div class="hero-stat glass-card">
-                <span class="hero-stat-num" data-count="99.98" data-suffix="%">0</span>
-                <span class="hero-stat-label">Uptime</span>
-            </div>
-            <div class="hero-stat glass-card">
-                <span class="hero-stat-num" data-count="150">0</span>
-                <span class="hero-stat-label">Countries</span>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- ============================================== -->
-<!-- 3. FEATURES (Landing Page)                     -->
-<!-- ============================================== -->
-<section id="features" class="section">
-    <div class="container">
-        <div class="section-head reveal">
-            <span class="section-eyebrow">Built for every step</span>
-            <h2 class="section-title">Everything an examiner ever needs.</h2>
-            <p class="section-sub">From the first question bank to the final analytics page, ExamPro keeps your assessment lifecycle tidy, private and fast.</p>
-        </div>
-
-        <div class="features-grid">
-            <article class="glass-card feature-card reveal">
-                <div class="feature-icon">🛡️</div>
-                <h3>Adaptive Proctoring</h3>
-                <p>AI-assisted tools that stay quiet when a student is focused and raise a flag when behaviour changes — silently, ethically.</p>
-            </article>
-
-            <article class="glass-card feature-card reveal">
-                <div class="feature-icon">⚡</div>
-                <h3>Calm Live Session</h3>
-                <p>A distraction-free interface, gentle timer rings, offline buffer and auto-save keep candidates focused on the question.</p>
-            </article>
-
-            <article class="glass-card feature-card reveal">
-                <div class="feature-icon">📊</div>
-                <h3>Instant Analytics</h3>
-                <p>Heat-maps, per-question discrimination and AI-generated summaries — the moment the last candidate submits.</p>
-            </article>
-
-            <article class="glass-card feature-card reveal">
-                <div class="feature-icon">🔗</div>
-                <h3>Question Bank</h3>
-                <p>Author, tag and version questions; import from CSV, LaTeX or Word; auto-build randomised papers from blueprints.</p>
-            </article>
-
-            <article class="glass-card feature-card reveal">
-                <div class="feature-icon">🔐</div>
-                <h3>Gradebook + SIS</h3>
-                <p>Two-way sync with Canvas, Moodle, PowerSchool. One click to push marks, grade curves and ID files.</p>
-            </article>
-
-            <article class="glass-card feature-card reveal">
-                <div class="feature-icon">🌍</div>
-                <h3>Accessibility</h3>
-                <p>WCAG 2.2 AA by default. Reader mode, dyslexic font, high-contrast theme and screen-reader-friendly timers.</p>
-            </article>
-        </div>
-    </div>
-</section>
-
-<!-- ============================================== -->
-<!-- 4. HOW IT WORKS (Landing Page)                 -->
-<!-- ============================================== -->
-<section id="how" class="section">
-    <div class="container">
-        <div class="section-head reveal">
-            <span class="section-eyebrow">Three steps, zero friction</span>
-            <h2 class="section-title">How it works.</h2>
-        </div>
-        <div class="how-grid">
-            <div class="how-step reveal">
-                <span class="how-num">01</span>
-                <h3>Author</h3>
-                <p>Build a paper from your bank or import an existing deck. Set timing, sections and pass mark.</p>
-            </div>
-            <div class="how-step reveal">
-                <span class="how-num">02</span>
-                <h3>Schedule &amp; Assign</h3>
-                <p>Send the exam to individuals, classes or whole cohorts. ExamPro issues a per-candidate access link.</p>
-            </div>
-            <div class="how-step reveal">
-                <span class="how-num">03</span>
-                <h3>Deliver &amp; Review</h3>
-                <p>Candidates write in a calm, proctored window. Marks, AI insights and raw files land the moment it closes.</p>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- ============================================== -->
-<!-- 5. STATS (Landing Page)                        -->
-<!-- ============================================== -->
-<section id="stats" class="section">
-    <div class="container">
-        <div class="stats-strip reveal">
-            <div class="stat glass-card">
-                <span class="stat-num" data-count="4200">0</span>
-                <span class="stat-label">Institutions</span>
-            </div>
-            <div class="stat glass-card">
-                <span class="stat-num" data-count="1800000" data-format="1.8M">0</span>
-                <span class="stat-label">Exams run</span>
-            </div>
-            <div class="stat glass-card">
-                <span class="stat-num" data-count="150">0</span>
-                <span class="stat-label">Countries</span>
-            </div>
-            <div class="stat glass-card">
-                <span class="stat-num" data-count="4.9" data-float="1" data-suffix="/5">0</span>
-                <span class="stat-label">Avg. rating</span>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- ============================================== -->
-<!-- 6. CTA + FOOTER (Landing Page)                 -->
-<!-- ============================================== -->
-<section id="pricing" class="cta glass-panel-xl reveal">
-    <div class="container cta-inner">
-        <h2 class="cta-title">Ready when you are.</h2>
-        <p class="cta-sub">Free for educators running fewer than 200 exams a year. No card, no trial clock.</p>
-        <div class="cta-actions">
-            <button class="btn btn-primary btn-lg" type="button" data-action="start-exam">Create your first exam &nbsp;→</button>
-            <button class="btn btn-ghost btn-lg" type="button" data-action="explore">View pricing</button>
-        </div>
-    </div>
-</section>
-
-<footer class="footer">
-    <div class="container footer-inner">
-        <a href="#" class="logo logo-sm">
-            <span class="logo-mark">E</span>
-            <span class="logo-text">Exam<span>Pro</span></span>
-        </a>
-        <p class="footer-tag">Intelligent examination infrastructure for modern learning.</p>
-        <nav class="footer-links" aria-label="Footer">
-            <a href="#features">Features</a>
-            <a href="#how">How it works</a>
-            <a href="#stats">Proof</a>
-            <a href="#" rel="noopener">Docs</a>
-            <a href="#" rel="noopener">Privacy</a>
-            <a href="#" rel="noopener">Security</a>
-        </nav>
-        <p class="footer-copy">© 2025 ExamPro Industries. All rights reserved.</p>
-    </div>
-</footer>
-</main>
-
-<!-- ============================================== -->
-<!-- DASHBOARD VIEW (hidden; shown at dashboard.html)-->
-<!-- ============================================== -->
-<div id="dashboardView" class="dashboard-view" hidden></div>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="script.js"></script>
+        <p class="landing-footer__meta">Premium Online Examination Platform &middot; &copy; 2025 ExamPro. All rights reserved.</p>
+    </footer>
 </body>
 </html>
