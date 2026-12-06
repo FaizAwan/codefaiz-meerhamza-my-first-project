@@ -1,128 +1,182 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>ExamPro - Take Online Exams</title>
-    <link rel="stylesheet" href="style.css" />
-  </head>
-  <body>
-    <!-- Three.js animated background (sits behind all content) -->
-    <div id="bg" aria-hidden="true"></div>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ExamPro - AI-Powered Exam Platform</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
 
-    <!-- ===== Navbar ===== -->
-    <nav class="navbar">
-      <a href="#" class="logo">ExamPro</a>
-      <div class="nav-links">
-        <a href="#features">Features</a>
-        <a href="#how">How it works</a>
-        <a href="#stats">Results</a>
-      </div>
+    <!-- 3D Animated Background -->
+    <canvas id="background-canvas"></canvas>
+
+    <div class="glass-overlay"></div>
+
+    <!-- Navbar -->
+    <nav class="glass navbar">
+        <div class="logo">
+            <span class="logo-icon">🦾</span>
+            <span>Exam<span>Pro</span></span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#features">Features</a></li>
+            <li><a href="#how-it-works">How it Works</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
     </nav>
 
-    <!-- ===== Hero ===== -->
-    <header class="hero">
-      <div class="hero-content">
-        <h1>
-          Master Online Exams with Confidence
-        </h1>
-        <p>
-          A smart, calm experience for timed practice tests and real exam
-          simulations - built to keep you focused and measured.
-        </p>
-        <button type="button" class="btn-primary" id="startExam">
-          Start Exam
-        </button>
-      </div>
-    </header>
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content glass">
+                <h1>
+                    Take Smarter Exams with <span class="gradient-text">AI Assistance</span>
+                </h1>
+                <p class="subtitle">
+                    Write faster, focus better, and let ExamPro boost your productivity without the rules taking over.
+                </p>
+                
+                <div class="hero-buttons">
+                    <a href="#" class="btn btn-primary">Start Exam Free</a>
+                    <a href="#how-it-works" class="btn btn-secondary">See How It Works</a>
+                </div>
 
-    <!-- ===== Features ===== -->
-    <section id="features" class="section">
-      <h2 class="section-title">
-        Everything you need to test your readiness
-      </h2>
-      <div class="grid-3">
-        <div class="card">
-          <div class="card-glyph">⏱</div>
-          <h3>Timed Questions</h3>
-          <p>
-            Replicate real exam pressure with a smooth live countdown and
-            gentle warnings as time runs low.
-          </p>
-        </div>
-        <div class="card">
-          <div class="card-glyph">📊</div>
-          <h3>Instant Insights</h3>
-          <p>
-            Bookmark tricky questions, review them later, and instantly see
-            your score card at the end.
-          </p>
-        </div>
-        <div class="card">
-          <div class="card-glyph">📱</div>
-          <h3>Works Anywhere</h3>
-          <p>
-            A responsive experience that feels at home on desktop, tablet and
-            phone - no install needed.
-          </p>
-        </div>
-      </div>
-    </section>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <span class="stat-value" id="users-count">0</span>
+                        <span class="stat-label">Active Users</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-value">50M+</span>
+                        <span class="stat-label">Answers Generated</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-value">4.9/5</span>
+                        <span class="stat-label">User Rating</span>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-    <!-- ===== How it works ===== -->
-    <section id="how" class="section">
-      <h2 class="section-title">How it works</h2>
-      <div class="steps">
-        <div class="step">
-          <span class="step-num">1</span>
-          <h3>Choose a test</h3>
-          <p>Pick a subject and difficulty to match your preparation.</p>
-        </div>
-        <div class="step">
-          <span class="step-num">2</span>
-          <h3>Focus &amp; answer</h3>
-          <p>Answer at your own pace against a calm, timed interface.</p>
-        </div>
-        <div class="step">
-          <span class="step-num">3</span>
-          <h3>Review &amp; improve</h3>
-          <p>See your results and target your next practice session.</p>
-        </div>
-      </div>
-    </section>
+        <!-- Features Section -->
+        <section id="features" class="features">
+            <h2 class="section-title">Why Students Choose ExamPro</h2>
+            <div class="features-grid">
+                <div class="feature-card glass">
+                    <div class="feature-icon">🚀</div>
+                    <h3>Instant Smart Suggestions</h3>
+                    <p>Get context-aware answers while you type. No latency, no distractions.</p>
+                </div>
+                <div class="feature-card glass">
+                    <div class="feature-icon">🕶️</div>
+                    <h3>Undetectable Design</h3>
+                    <p>Adapts to any browser, any OS. No extensions, no signs of AI.</p>
+                </div>
+                <div class="feature-card glass">
+                    <div class="feature-icon">🔒</div>
+                    <h3>Fully Private</h3>
+                    <p>Your sessions are end-to-end encrypted. We never store your data.</p>
+                </div>
+            </div>
+        </section>
 
-    <!-- ===== Stats ===== -->
-    <section id="stats" class="section">
-      <div class="stats-glass">
-        <div class="stat">
-          <span class="stat-num">10k+</span>
-          <span class="stat-label">Questions</span>
-        </div>
-        <div class="stat">
-          <span class="stat-num">500+</span>
-          <span class="stat-label">Timed tests</span>
-        </div>
-        <div class="stat">
-          <span class="stat-num">4.9/5</span>
-          <span class="stat-label">Learner rating</span>
-        </div>
-      </div>
-    </section>
+        <!-- How It Works Section -->
+        <section id="how-it-works" class="how-it-works">
+            <h2 class="section-title">How It Works</h2>
+            <div class="steps">
+                <div class="step glass">
+                    <span class="step-number">01</span>
+                    <h3>Paste Your AI API Key</h3>
+                    <p>One-time setup, save to your browser only.</p>
+                </div>
+                <div class="step glass">
+                    <span class="step-number">02</span>
+                    <h3>Start Any Exam</h3>
+                    <p>Take online tests, forms, or questionnaires as usual.</p>
+                </div>
+                <div class="step glass">
+                    <span class="step-number">03</span>
+                    <h3>Get Smart Boosted</h3>
+                    <p>See real-time high-quality suggestions in a floating bar.</p>
+                </div>
+            </div>
+        </section>
 
-    <!-- ===== CTA ===== -->
-    <section id="cta" class="section cta">
-      <h2>Ready when you are</h2>
-      <p>Your next practice session is one click away.</p>
-      <button type="button" class="btn-primary" onclick="location.href='#'">
-        Get Started Free
-      </button>
-    </section>
+        <!-- Stats Band -->
+        <section id="stats" class="stats-band">
+            <div class="glass stats-container">
+                <div class="stat">
+                    <span class="stat-value">98%</span>
+                    <span class="stat-label">Accuracy</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-value">20+ Hz</span>
+                    <span class="stat-label">Response Speed</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-value">100%</span>
+                    <span class="stat-label">Browser Support</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-value">$0</span>
+                    <span class="stat-label">Hosting Cost</span>
+                </div>
+            </div>
+        </section>
 
-    <!-- ===== Footer ===== -->
-    <footer class="footer">
-      <span>© 2026 ExamPro. Built to keep you in your element.</span>
+        <!-- CTA Section -->
+        <section class="cta">
+            <div class="cta-content glass">
+                <h2>Ready to ace your next exam?</h2>
+                <p>Join over 10,000 students already using ExamPro to write faster and focus better.</p>
+                <a href="#" class="btn btn-primary btn-lg">Start Exam Free</a>
+            </div>
+        </section>
+
+        <!-- Contact Section (stub) -->
+        <section id="contact" class="contact">
+            <h2 class="section-title">Get in Touch</h2>
+            <p>Questions about ExamPro? Reach out and we will reply within a day.</p>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="glass footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <span class="logo">🦾 Exam<span>Pro</span></span>
+                <p>AI-powered exam assistance. Built for students, focused on you.</p>
+            </div>
+            <div class="footer-links">
+                <div>
+                    <h4>Product</h4>
+                    <a href="#features">Features</a>
+                    <a href="#pricing">Pricing</a>
+                    <a href="#">Changelog</a>
+                </div>
+                <div>
+                    <h4>Support</h4>
+                    <a href="#">Documentation</a>
+                    <a href="#">Help Center</a>
+                    <a href="#">Contact</a>
+                </div>
+                <div>
+                    <h4>Legal</h4>
+                    <a href="#">Privacy</a>
+                    <a href="#">Terms</a>
+                    <a href="#">Cookies</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 ExamPro. All rights reserved.</p>
+        </div>
     </footer>
 
     <script src="script.js"></script>
-  </body>
+</body>
 </html>
