@@ -1,50 +1,128 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ExamPro | Take Your Exams Online</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
-    <!-- Three.js Background -->
-    <canvas id="background-canvas"></canvas>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ExamPro - Take Online Exams</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Three.js animated background (sits behind all content) -->
+    <div id="bg" aria-hidden="true"></div>
 
-    <!-- Navbar -->
+    <!-- ===== Navbar ===== -->
     <nav class="navbar">
-        <div class="logo">
-            <span class="logo-icon">🎓</span>
-            Exam<span class="highlight">Pro</span>
-        </div>
-        <ul class="nav-links">
-            <li><a href="#">Home</a></li>
-            <li><a href="#">Features</a></li>
-            <li><a href="#">Pricing</a></li>
-            <li><a href="#">Contact</a></li>
-        </ul>
+      <a href="#" class="logo">ExamPro</a>
+      <div class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#how">How it works</a>
+        <a href="#stats">Results</a>
+      </div>
     </nav>
 
-    <!-- Main Content -->
-    <main class="main-content">
-        <div class="hero">
-            <!-- Glassmorphism Card -->
-            <div class="glass-card">
-                <h1 class="hero-title">Master Your Exams with <span class="gradient-text">ExamPro</span></h1>
-                <p class="hero-subtitle">A secure, modern, and beautiful platform designed to help students take online exams with absolute focus and confidence.</p>
-                <a href="#" class="btn-start">
-                    Start Exam
-                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <line x1="5" y1="12" x2="19" y2="12"></line>
-                        <polyline points="12 5 19 12 12 19"></polyline>
-                    </svg>
-                </a>
-            </div>
-        </div>
-    </main>
+    <!-- ===== Hero ===== -->
+    <header class="hero">
+      <div class="hero-content">
+        <h1>
+          Master Online Exams with Confidence
+        </h1>
+        <p>
+          A smart, calm experience for timed practice tests and real exam
+          simulations - built to keep you focused and measured.
+        </p>
+        <button type="button" class="btn-primary" id="startExam">
+          Start Exam
+        </button>
+      </div>
+    </header>
 
-    <!-- Three.js via CDN -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-    <!-- App Script -->
+    <!-- ===== Features ===== -->
+    <section id="features" class="section">
+      <h2 class="section-title">
+        Everything you need to test your readiness
+      </h2>
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-glyph">⏱</div>
+          <h3>Timed Questions</h3>
+          <p>
+            Replicate real exam pressure with a smooth live countdown and
+            gentle warnings as time runs low.
+          </p>
+        </div>
+        <div class="card">
+          <div class="card-glyph">📊</div>
+          <h3>Instant Insights</h3>
+          <p>
+            Bookmark tricky questions, review them later, and instantly see
+            your score card at the end.
+          </p>
+        </div>
+        <div class="card">
+          <div class="card-glyph">📱</div>
+          <h3>Works Anywhere</h3>
+          <p>
+            A responsive experience that feels at home on desktop, tablet and
+            phone - no install needed.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== How it works ===== -->
+    <section id="how" class="section">
+      <h2 class="section-title">How it works</h2>
+      <div class="steps">
+        <div class="step">
+          <span class="step-num">1</span>
+          <h3>Choose a test</h3>
+          <p>Pick a subject and difficulty to match your preparation.</p>
+        </div>
+        <div class="step">
+          <span class="step-num">2</span>
+          <h3>Focus &amp; answer</h3>
+          <p>Answer at your own pace against a calm, timed interface.</p>
+        </div>
+        <div class="step">
+          <span class="step-num">3</span>
+          <h3>Review &amp; improve</h3>
+          <p>See your results and target your next practice session.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Stats ===== -->
+    <section id="stats" class="section">
+      <div class="stats-glass">
+        <div class="stat">
+          <span class="stat-num">10k+</span>
+          <span class="stat-label">Questions</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">500+</span>
+          <span class="stat-label">Timed tests</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">4.9/5</span>
+          <span class="stat-label">Learner rating</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CTA ===== -->
+    <section id="cta" class="section cta">
+      <h2>Ready when you are</h2>
+      <p>Your next practice session is one click away.</p>
+      <button type="button" class="btn-primary" onclick="location.href='#'">
+        Get Started Free
+      </button>
+    </section>
+
+    <!-- ===== Footer ===== -->
+    <footer class="footer">
+      <span>© 2026 ExamPro. Built to keep you in your element.</span>
+    </footer>
+
     <script src="script.js"></script>
-</body>
+  </body>
 </html>
